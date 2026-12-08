@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Wordmark favicon: the "m" + tri-colour square full stop. No container. -->
+  <style>
+    text { fill: #2a1a12; }
+    @media (prefers-color-scheme: dark) { text { fill: #f8efe4; } }
+  </style>
+  <defs>
+    <linearGradient id="d" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d10a63"/>
+      <stop offset="0.5" stop-color="#0a6fd8"/>
+      <stop offset="1" stop-color="#c98f1f"/>
+    </linearGradient>
+  </defs>
+  <text x="25" y="50" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="56" letter-spacing="-2">m</text>
+  <rect x="51" y="39" width="11" height="11" rx="2.4" fill="url(#d)"/>
+</svg>

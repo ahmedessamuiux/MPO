@@ -1,0 +1,237 @@
+/* ==========================================================================
+   MBO Pharma — Design tokens (single source of truth)
+
+   Principles: calm layered surfaces · one type family per script · hairline
+   borders instead of heavy shadows · colour used with intent (product tones
+   live on product surfaces only) · every text token ≥ 4.5:1 on every surface.
+
+   Contrast (WCAG 2.2 AA) was verified numerically for each text token
+   against bg / bg-alt / surface / surface-2 / product tints, in both themes.
+   ========================================================================== */
+
+:root {
+  /* ---------- Type families ---------- */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+  --font: var(--font-sans);
+  --font-wordmark: 'Fraunces', Georgia, serif; /* logo only */
+
+  /* ---------- Type scale: size / line-height / tracking ---------- */
+  --t-display: clamp(2.5rem, 1.55rem + 3.7vw, 4.25rem);
+  --lh-display: 1.06;
+  --tr-display: -0.034em;
+  --t-h1: clamp(2.125rem, 1.6rem + 2.1vw, 3.25rem);
+  --lh-h1: 1.08;
+  --tr-h1: -0.03em;
+  --t-h2: clamp(1.75rem, 1.4rem + 1.5vw, 2.625rem);
+  --lh-h2: 1.12;
+  --tr-h2: -0.026em;
+  --t-h3: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --lh-h3: 1.28;
+  --tr-h3: -0.016em;
+  --t-title: 1.1875rem;
+  --lh-title: 1.32;
+  --tr-title: -0.012em;
+  --t-body-lg: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --lh-body-lg: 1.55;
+  --t-body: 1.0625rem; /* 17px */
+  --lh-body: 1.6;
+  --t-callout: 0.9375rem; /* 15px */
+  --lh-callout: 1.5;
+  --t-footnote: 0.8125rem; /* 13px — never for essential copy */
+  --lh-footnote: 1.45;
+  --tr-tight: -0.011em;
+  --w-regular: 400;
+  --w-medium: 500;
+  --w-semibold: 600;
+  --w-bold: 700;
+  --w-heading: 680;
+
+  /* ---------- Space (4px grid) ---------- */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-16: 64px;
+  --s-20: 80px;
+  --s-24: 96px;
+  --section-y: clamp(64px, 40px + 6vw, 128px);
+  --gutter: clamp(20px, 12px + 2.2vw, 40px);
+  --container: 1200px;
+  --header-h: 64px;
+
+  /* ---------- Shape ---------- */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 30px;
+  --r-pill: 999px;
+
+  /* ---------- Controls & icons ---------- */
+  --control-sm: 36px;
+  --control-md: 44px; /* minimum touch target */
+  --control-lg: 52px;
+  --icon-sm: 16px;
+  --icon-md: 20px;
+  --icon-lg: 24px;
+
+  /* ---------- Motion ---------- */
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 150ms;
+  --dur: 240ms;
+  --dur-slow: 480ms;
+
+  /* ---------- Brand constants ---------- */
+  --mbo-brown: #5a3216;
+  --mbo-amber: #f29a0e;
+  --mbo-red: #e1251b;
+
+  /* ================= LIGHT ================= */
+  --bg: #f8f6f3;
+  --bg-alt: #f1ede8;
+  --surface: #ffffff;
+  --surface-2: #f2efeb;
+  --surface-3: #e8e3dd;
+  --line: rgba(28, 26, 24, 0.09);
+  --line-strong: rgba(28, 26, 24, 0.2);
+  --ink: #1c1a18;
+  --ink-2: #4f4943;
+  --ink-3: #6b645d;
+  --accent: #9e5200;
+  --accent-soft: #f8ecdb;
+  --btn-bg: #1c1a18;
+  --btn-fg: #ffffff;
+  --btn-bg-hover: #36312c;
+  --btn-2-bg: rgba(28, 26, 24, 0.06);
+  --btn-2-bg-hover: rgba(28, 26, 24, 0.1);
+  --focus: #0a64c8;
+  --success: #1a7240;
+  --success-soft: #e4f3ea;
+  --danger: #b3261e;
+  --danger-soft: #fbeceb;
+  --warn-ink: #7a4a00;
+  --warn-soft: #fdf3dc;
+  --overlay: rgba(20, 18, 16, 0.4);
+  --header-bg: rgba(248, 246, 243, 0.84);
+  --shadow-sm: 0 1px 2px rgba(28, 26, 24, 0.06);
+  --shadow-md: 0 1px 2px rgba(28, 26, 24, 0.04), 0 8px 24px -8px rgba(28, 26, 24, 0.12);
+  --shadow-lg: 0 2px 6px rgba(28, 26, 24, 0.04), 0 24px 56px -16px rgba(28, 26, 24, 0.22);
+  --pack-shadow: drop-shadow(0 18px 18px rgba(40, 28, 18, 0.16)) drop-shadow(0 3px 4px rgba(40, 28, 18, 0.1));
+  --logo-ink: #231a14;
+  --logo-sub: #6b645d;
+
+  /* Product tones: text-safe ink · button fill · quiet surface tint */
+  --gin: #c2185b;
+  --gin-ink: #b8104f;
+  --gin-tint: #fbeef3;
+  --ost: #0a64c8;
+  --ost-ink: #0a5bb5;
+  --ost-tint: #ebf2fb;
+  --imm: #8a4a0b;
+  --imm-ink: #8a4a0b;
+  --imm-tint: #f6eee3;
+  --imm-2: #c98f1f;
+
+  color-scheme: light;
+}
+
+/* ================= DARK =================
+   Warm charcoal (never pure black), four distinct surface levels,
+   softened text and calm, clear accents. */
+:root[data-theme='dark'] {
+  --bg: #121110;
+  --bg-alt: #181615;
+  --surface: #1f1d1b;
+  --surface-2: #2a2724;
+  --surface-3: #35312d;
+  --line: rgba(243, 239, 234, 0.09);
+  --line-strong: rgba(243, 239, 234, 0.2);
+  --ink: #f3efea;
+  --ink-2: #c4bcb4;
+  --ink-3: #a39b93;
+  --accent: #f2aa4c;
+  --accent-soft: #2e2416;
+  --btn-bg: #f3efea;
+  --btn-fg: #161412;
+  --btn-bg-hover: #ffffff;
+  --btn-2-bg: rgba(243, 239, 234, 0.08);
+  --btn-2-bg-hover: rgba(243, 239, 234, 0.13);
+  --focus: #7db8ff;
+  --success: #6bd49a;
+  --success-soft: #16281e;
+  --danger: #ff8f86;
+  --danger-soft: #2e1715;
+  --warn-ink: #ffd27a;
+  --warn-soft: #2b2312;
+  --overlay: rgba(0, 0, 0, 0.6);
+  --header-bg: rgba(18, 17, 16, 0.82);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px -10px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 2px 6px rgba(0, 0, 0, 0.3), 0 28px 64px -18px rgba(0, 0, 0, 0.7);
+  --pack-shadow: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.5)) drop-shadow(0 3px 5px rgba(0, 0, 0, 0.35));
+  --logo-ink: #f6eee4;
+  --logo-sub: #a39b93;
+
+  --gin: #ff7bae;
+  --gin-ink: #ff7bae;
+  --gin-tint: #2a1c22;
+  --ost: #7db8ff;
+  --ost-ink: #7db8ff;
+  --ost-tint: #17212c;
+  --imm: #e8b866;
+  --imm-ink: #e8b866;
+  --imm-tint: #272017;
+  --imm-2: #e8b866;
+
+  color-scheme: dark;
+}
+
+/* ================= Arabic =================
+   One family (IBM Plex Sans Arabic), no tracking, roomier leading. */
+:root[lang='ar'] {
+  --font: var(--font-arabic);
+  --lh-display: 1.25;
+  --lh-h1: 1.3;
+  --lh-h2: 1.32;
+  --lh-h3: 1.45;
+  --lh-title: 1.45;
+  --lh-body-lg: 1.75;
+  --lh-body: 1.8;
+  --lh-callout: 1.7;
+  --lh-footnote: 1.6;
+  --tr-display: 0;
+  --tr-h1: 0;
+  --tr-h2: 0;
+  --tr-h3: 0;
+  --tr-title: 0;
+  --tr-tight: 0;
+  --w-heading: 700;
+  --t-display: clamp(2.25rem, 1.45rem + 3.2vw, 3.75rem);
+  --t-footnote: 0.875rem;
+}
+
+/* ================= Product tone scopes =================
+   Components only ever read --tone, --tone-ink, --tone-tint. */
+.tone-gin {
+  --tone: var(--gin);
+  --tone-ink: var(--gin-ink);
+  --tone-tint: var(--gin-tint);
+}
+.tone-ost {
+  --tone: var(--ost);
+  --tone-ink: var(--ost-ink);
+  --tone-tint: var(--ost-tint);
+}
+.tone-imm {
+  --tone: var(--imm);
+  --tone-ink: var(--imm-ink);
+  --tone-tint: var(--imm-tint);
+}

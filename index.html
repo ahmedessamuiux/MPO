@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>MBO Pharma — Feel well. Know why.</title>
+    <meta name="description" content="Ginginorm, Osteorelax and MBO Immuno dietary supplements by MBO Pharma — every ingredient explained in plain language. Order online across Egypt." />
+    <meta name="theme-color" content="#FBF8F3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#100C0A" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="MBO Pharma — Feel well. Know why." />
+    <meta property="og:description" content="Three focused dietary supplements, with every ingredient explained in plain language." />
+    <meta property="og:image" content="/images/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Fonts load without blocking first render; system fonts show until they arrive -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,600..640,0..100,0..1&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:opsz,wght@14..32,400..700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,600..640,0..100,0..1&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:opsz,wght@14..32,400..700&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,600..640,0..100,0..1&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:opsz,wght@14..32,400..700&display=swap" /></noscript>
+    <script>
+      // Apply saved theme + language before first paint (no flash).
+      (function () {
+        try {
+          var t = localStorage.getItem('mbo.theme');
+          var l = localStorage.getItem('mbo.lang');
+          var q = new URLSearchParams(location.search).get('lang');
+          if (q === 'ar' || q === 'en') l = q;
+          if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          if (l !== 'ar' && l !== 'en') l = 'en';
+          var h = document.documentElement;
+          h.dataset.theme = t;
+          h.lang = l;
+          h.dir = l === 'ar' ? 'rtl' : 'ltr';
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>This store needs JavaScript enabled to browse products and place orders.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
